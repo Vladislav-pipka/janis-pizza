@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jānītis – Amerikāņu Pica | Little Johnny's American Pizza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #8B0000;
+    --crimson-bright: #C41230;
+    --gold: #C9963A;
+    --gold-light: #E8B85A;
+    --cream: #F5EFE4;
+    --warm-white: #FAF7F2;
+    --dark: #1A0A00;
+    --text: #2C1810;
+    --muted: #7A6050;
+    --border: rgba(139,0,0,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--text);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(139,0,0,0.45) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(201,150,58,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, #1A0A00 0%, #0D0500 100%);
+  }
+
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,150,58,0.15);
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+  .hero-ring:nth-child(1) { width: 600px; height: 600px; animation-delay: 0s; }
+  .hero-ring:nth-child(2) { width: 900px; height: 900px; animation-delay: 1.3s; opacity: 0.6; }
+  .hero-ring:nth-child(3) { width: 1200px; height: 1200px; animation-delay: 2.6s; opacity: 0.3; }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(1); opacity: 0.15; }
+    50% { transform: scale(1.03); opacity: 0.25; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+    animation: fade-up 1.2s ease both;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fade-up 1s ease 0.3s both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fade-up 1s ease 0.5s both;
+  }
+
+  .hero-title span {
+    display: block;
+    font-style: italic;
+    color: var(--crimson-bright);
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-top: 0.3em;
+  }
+
+  .hero-subtitle {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    letter-spacing: 0.3em;
+    color: rgba(245,239,228,0.5);
+    text-transform: uppercase;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fade-up 1s ease 0.7s both;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    opacity: 0;
+    animation: fade-up 1s ease 0.9s both;
+  }
+
+  .hero-tagline {
+    font-size: 0.95rem;
+    color: rgba(245,239,228,0.65);
+    font-style: italic;
+    opacity: 0;
+    animation: fade-up 1s ease 1.1s both;
+    max-width: 420px;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 1rem 3rem;
+    background: var(--crimson-bright);
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border: 1px solid var(--crimson-bright);
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fade-up 1s ease 1.3s both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .hero-cta:hover::before { transform: scaleX(1); }
+  .hero-cta span { position: relative; z-index: 1; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(245,239,228,0.35);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: fade-up 1s ease 2s both;
+  }
+
+  .hero-scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scroll-line 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-line {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--dark);
+    border-bottom: 1px solid rgba(201,150,58,0.2);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-brand em { color: var(--crimson-bright); font-style: normal; }
+
+  .nav-links { display: flex; gap: 0.5rem; }
+
+  .nav-link {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,239,228,0.6);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    color: var(--gold);
+    border-color: rgba(201,150,58,0.3);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT / VĒSTURE ── */
+  #vesture {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .about-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .fact {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background: var(--warm-white);
+    border-left: 3px solid var(--crimson-bright);
+  }
+
+  .fact-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--crimson-bright);
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.2;
+  }
+
+  .fact-body h4 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .fact-body p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── CONTACT BAR ── */
+  .contact-bar {
+    background: var(--dark);
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-bar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--crimson-bright), var(--gold), transparent);
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 3rem;
+  }
+
+  .contact-item h4 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.7rem;
+  }
+
+  .contact-item p, .contact-item a {
+    font-size: 0.9rem;
+    color: rgba(245,239,228,0.75);
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+  }
+
+  .contact-item a:hover { color: var(--gold); }
+
+  .contact-item .highlight {
+    color: var(--crimson-bright);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .contact-item .warning {
+    display: inline-block;
+    margin-top: 0.5rem;
+    background: rgba(196,18,48,0.15);
+    border: 1px solid rgba(196,18,48,0.3);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+    color: #ff7070;
+    line-height: 1.5;
+  }
+
+  /* ── MENU ── */
+  #picas { background: var(--warm-white); }
+
+  .menu-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    gap: 2rem;
+  }
+
+  .size-legend {
+    display: flex;
+    gap: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .size-badge {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .size-badge span {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0;
+  }
+
+  .pizza-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 4rem;
+  }
+
+  .pizza-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem 2rem;
+    background: var(--warm-white);
+    transition: background 0.2s ease;
+    position: relative;
+  }
+
+  .pizza-item:hover { background: var(--cream); }
+
+  .pizza-item::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--crimson-bright);
+    transform: scaleY(0);
+    transition: transform 0.2s ease;
+  }
+
+  .pizza-item:hover::after { transform: scaleY(1); }
+
+  .pizza-info {}
+
+  .pizza-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .pizza-name.spicy::after {
+    content: ' 🌶';
+    font-size: 0.85rem;
+  }
+
+  .pizza-ingredients {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .pizza-price {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: var(--text);
+    text-align: center;
+    min-width: 60px;
+  }
+
+  .pizza-price strong {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--crimson-bright);
+  }
+
+  .pizza-price span {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .category-header {
+    padding: 1.5rem 2rem 0.75rem;
+    background: var(--dark);
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── FOOTER CONTACT ── */
+  .footer-contact {
+    background: #110600;
+    padding: 4rem 2rem;
+    border-top: 1px solid rgba(201,150,58,0.2);
+  }
+
+  .footer-contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 3rem;
+  }
+
+  .footer-col h4 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.9rem;
+  }
+
+  .footer-col p, .footer-col a {
+    font-size: 0.9rem;
+    color: rgba(245,239,228,0.7);
+    line-height: 1.8;
+    text-decoration: none;
+    display: block;
+  }
+
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-phone {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem !important;
+    font-weight: 600;
+    color: var(--crimson-bright) !important;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+
+  .footer-note {
+    font-size: 0.75rem !important;
+    color: rgba(245,239,228,0.4) !important;
+    line-height: 1.6 !important;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(201,150,58,0.15);
+  }
+
+  footer p {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: rgba(245,239,228,0.25);
+    text-transform: uppercase;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .pizza-item { grid-template-columns: 1fr; gap: 0.75rem; }
+    .pizza-item .pizza-price { display: inline-flex; gap: 1.5rem; }
+    .menu-header { flex-direction: column; align-items: flex-start; }
+    .nav-inner { padding: 0 1rem; }
+    .hero-content { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">No 1991. gada · Dreiliņi, Latvija</p>
+    <h1 class="hero-title">
+      Jānītis
+      <span>Amerikāņu Pica</span>
+    </h1>
+    <p class="hero-subtitle">Little Johnny's American Pizza</p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Viena no pirmajām picērijām Latvijā. Picas dzimtene – ASV, Čikāgo. Autentiska tehnoloģija, amerikāņu dvēsele.</p>
+    <a href="#picas" class="hero-cta" onclick="event.preventDefault(); document.getElementById('picas').scrollIntoView({behavior:'smooth'})"><span>Skatīt Ēdienkarti</span></a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Ritināt</span>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand"><em>Jānītis</em> – Amerikāņu Pica</a>
+    <div class="nav-links">
+      <a href="#vesture" class="nav-link" onclick="event.preventDefault(); document.getElementById('vesture').scrollIntoView({behavior:'smooth'})">Vēsture</a>
+      <a href="#picas" class="nav-link" onclick="event.preventDefault(); document.getElementById('picas').scrollIntoView({behavior:'smooth'})">Picas</a>
+      <a href="#kontakti" class="nav-link" onclick="event.preventDefault(); document.getElementById('kontakti').scrollIntoView({behavior:'smooth'})">Kontakti</a>
+    </div>
+  </div>
+</nav>
+
+<!-- VĒSTURE -->
+<section id="vesture">
+  <div class="section">
+    <p class="section-label">Mūsu stāsts</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title">Vēsture</h2>
+        <p><strong>"Little Johnny's"</strong> – amerikāņu pica.</p>
+        <p>Dibināta 1991. gadā Latvijā – viena no pirmajiem picērijām Latvijā. Picas dzimtene ASV, Čikāgo.</p>
+        <p>Ražošanā tiek izmantota amerikāņu picas tehnoloģija, izmantojot amerikāņu iekārtas.</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact">
+          <div class="fact-number">91</div>
+          <div class="fact-body">
+            <h4>Dibināta 1991. gadā</h4>
+            <p>Viena no pirmajiem picērijām Latvijā – lieciniece Latvijas gastronomijas vēsturei.</p>
+          </div>
+        </div>
+        <div class="fact">
+          <div class="fact-number">🇺🇸</div>
+          <div class="fact-body">
+            <h4>Amerikāņu izcelsme</h4>
+            <p>Picas dzimtene – ASV, Čikāgo. Autentiska tehnoloģija, amerikāņu iekārtas.</p>
+          </div>
+        </div>
+        <div class="fact">
+          <div class="fact-number">30+</div>
+          <div class="fact-body">
+            <h4>Picu veidi</h4>
+            <p>No klasiskas Margaritas līdz eksotiskai "Jūras asorti" – katram gaumei.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PICAS -->
+<section id="picas">
+  <div class="section">
+    <p class="section-label">Ēdienkarte</p>
+    <div class="menu-header">
+      <h2 class="section-title">Picas</h2>
+      <div class="size-legend">
+        <div class="size-badge"><span>26 cm</span>Mazā</div>
+        <div class="size-badge"><span>35 cm</span>Vidējā</div>
+        <div class="size-badge"><span>45 cm</span>Lielā</div>
+      </div>
+    </div>
+
+    <!-- SIERI -->
+    <div class="pizza-grid">
+      <div class="category-header">Sieru picas</div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Siera pica</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>6.60€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>14.30€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>18.50€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Siera asorti</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, siers "Dor-Blue", Feta siers</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>7.50€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>14.30€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>19.00€</strong></div>
+      </div>
+
+      <div class="category-header">Klasiskas picas</div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Margarita</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, tomāti, baziliks</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>6.60€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>14.30€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>18.50€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica ar šampinjoniem</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, šampinjoni, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>6.60€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>14.30€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>18.50€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Veģetārā</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, tomāti, paprika, šampinjoni, sīpoli, mar.gurķi, melnās olīvas, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>7.70€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>15.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>20.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Grieķu gaume</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, feta siers, tomāti, paprika, ķiploki, sīpoli, melnās olīvas, baziliks</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>7.70€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>15.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>20.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Salami pica</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, salami, tomāti, paprika, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>7.70€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>15.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>20.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name spicy">Peperoni</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, salami, tomāti, paprika, Jalapeño pipari, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.25€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>16.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>21.00€</strong></div>
+      </div>
+
+      <div class="category-header">Gaļas picas</div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica ar žāvētu gaļu un dārzeņiem</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, žāvēta gaļa, tomāti, paprika, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.25€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>16.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>20.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica ar žāvētu gaļu un šampinjoniem</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, žāvēta gaļa, šampinjoni, sīpoli, mar.gurķi, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.25€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>16.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>21.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica ar žāvētu gaļu un ananāsiem</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, žāvēta gaļa, ananāsi, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.25€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>16.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>21.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica ar žāvētu gaļu, ananāsiem un šampinjoniem</div>
+          <div class="pizza-ingredients">Tomāti mērce, siers, žāvēta gaļa, ananāsi, šampinjoni, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.25€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>16.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>21.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica ar vistas fileju un dārzeņiem</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, vistas fileja, tomāti, paprika, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.25€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>16.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>22.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica ar vistas fileju un ananāsiem</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, vistas fileja, ananāsi, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.25€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>16.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>22.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica ar vistas fileju un šampinjoniem</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, vistas fileja, šampinjoni, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.25€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>16.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>22.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Itāļu gaume</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, maltā gaļa, tomāti, paprika, mar.gurķi, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.25€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>16.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>22.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name spicy">Meksikāņu gaume</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, maltā gaļa, paprika, ananāsi, Jalapeño pipari, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.25€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>16.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>22.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica "Gaļas asorti"</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, salami, žāvēta gaļa, maltā gaļa, tomāti, paprika, mar.gurķi, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.80€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>17.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>23.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica "Lauku"</div>
+          <div class="pizza-ingredients">Majonēze, siers, kartupeļi, žāvēta gaļa, mar.sīpoli, mar.gurķi, tomātu mērce, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>7.70€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>15.50€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>21.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica "Čizburgers"</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, liellopu maltā gaļa, sīpoli, mar.gurķi, hamburgeru mērce</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.50€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>17.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>23.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica "BBQ"</div>
+          <div class="pizza-ingredients">Siers, liellopu maltā gaļa, BBQ mērce, sīpoli, kukurūza</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.50€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>17.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>23.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica "Bavārijas"</div>
+          <div class="pizza-ingredients">Siers, mednieku desiņas, šampinjoni, siers "Dor-Blu"</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.50€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>17.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>22.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica "Kovboju"</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, piena cīsiņi, mednieku desiņas, paprika, sīpoli, sarkanās pupiņas, čilli mērce, oregano</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.50€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>17.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>22.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica "Kebaba"</div>
+          <div class="pizza-ingredients">Siers, vistas kebaba gaļa, tomāti, salāti ICEBERG, tzatziki mērce</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.50€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>17.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>22.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica "Taco"</div>
+          <div class="pizza-ingredients">Siers, liellopu maltā gaļa, tomāti, salāti ICEBERG, kukurūza, salsas mērce, načos</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.50€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>17.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>23.00€</strong></div>
+      </div>
+
+      <div class="category-header">Bērnu picas</div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Bērnu pica</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, piena cīsiņi, tomāti</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>7.30€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>15.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>19.00€</strong></div>
+      </div>
+
+      <div class="category-header">Jūras velšu picas</div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica ar tunci</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, tuncis, tomāti, sīpoli, melnās olīvas, baziliks</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.25€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>17.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>22.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica ar garnelēm</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, garneles, tomāti, paprika, baziliks</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>8.50€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>17.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>25.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica ar krabju nūjiņām</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, krabju nūjiņas, tomāti, paprika, baziliks</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>7.20€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>15.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>20.00€</strong></div>
+      </div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Pica "Jūras asorti"</div>
+          <div class="pizza-ingredients">Tomātu mērce, siers, garneles, krabju nūjiņas, tuncis, feta siers, baltā mērce, melnās olīvas, baziliks</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>9.00€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>18.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>25.00€</strong></div>
+      </div>
+
+      <div class="category-header">Saldā pica</div>
+
+      <div class="pizza-item">
+        <div class="pizza-info">
+          <div class="pizza-name">Augļu pica</div>
+          <div class="pizza-ingredients">Siers, ananāsi, persiki, cukurs, kaneles</div>
+        </div>
+        <div class="pizza-price"><span>26 cm</span><strong>7.20€</strong></div>
+        <div class="pizza-price"><span>35 cm</span><strong>15.00€</strong></div>
+        <div class="pizza-price"><span>45 cm</span><strong>19.00€</strong></div>
+      </div>
+
+    </div><!-- /pizza-grid -->
+
+  </div>
+</section>
+
+<div class="footer-contact" id="kontakti">
+  <div class="footer-contact-inner">
+    <div class="footer-col">
+      <h4>Adrese</h4>
+      <p>"Jānītis – amerikāņu pica"<br>Dreiliņi, Smaidu 2,<br>Stopiņu n., LV-2130</p>
+    </div>
+    <div class="footer-col">
+      <h4>E-pasts</h4>
+      <a href="mailto:picajanitis@gmail.com">picajanitis@gmail.com</a>
+    </div>
+    <div class="footer-col">
+      <h4>Pasūtīšana pa telefonu</h4>
+      <a href="tel:+37125961042" class="footer-phone">+371 25961042</a>
+      <p class="footer-note">Lielā pieprasījuma dēļ var gadīties, ka telefoniski pasūtījumi netiks pieņemti.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Darba laiks</h4>
+      <p>O · T · C · Pk · S: <strong style="color:#C9963A">10:00–19:00</strong></p>
+      <p style="margin-top:0.3rem">Svētdiena, Pirmdiena: <strong style="color:#ff6b6b">SLĒGTS</strong></p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2012 "Jānītis – amerikāņu pica" · Visas tiesības aizsargātas.</p>
+</footer>
+
+<script>
+  // Sticky nav active state
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
